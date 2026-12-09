@@ -41,7 +41,7 @@ export function ProductCard({ p, i = 0 }) {
       <div className="qa"><button onClick={quick} disabled={out}>{out ? 'Sold out' : 'Quick add'}</button><Link to={`/products/${p.slug}`} style={{ flex: 1, display: 'grid', placeItems: 'center', background: 'var(--ivory)', minHeight: 42, font: '500 11px/1 var(--sans)', letterSpacing: '.14em', textTransform: 'uppercase' }}>Quick view</Link></div>
       {!out && <button className="mob-add" onClick={quick} aria-label={`Quick add ${p.title}`}><Plus size={20} /></button>}
       <div className="card-info">
-        <h3><Link to={`/products/${p.slug}`}>{p.title}</Link></h3>
+        <h2><Link to={`/products/${p.slug}`}>{p.title}</Link></h2>
         <div className="price">{inr(p.price)}{p.mrp > p.price && <s>{inr(p.mrp)}</s>}</div>
         <div className="sw" aria-label="Available colours">{p.variants.map(v => <i key={v.colour} title={v.colour} style={{ background: COLOURS[v.colour] }} />)}</div>
       </div>

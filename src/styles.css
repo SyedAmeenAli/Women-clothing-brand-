@@ -145,7 +145,7 @@ em{font-style:italic}
 .qa button:hover{background:var(--oxblood);color:var(--ivory)}
 .card:hover .qa,.card:focus-within .qa{opacity:1;transform:none}
 .card-info{padding-top:14px;display:grid;gap:6px}
-.card-info h3{font-size:clamp(18px,1.7vw,22px);line-height:1.15}
+.card-info h2{font-size:clamp(18px,1.7vw,22px);line-height:1.15}
 .price{font:500 14px/1 var(--sans);display:flex;gap:10px;align-items:baseline}
 .price s{color:var(--taupe);font-weight:400;font-size:13px}
 .sw{display:flex;gap:6px;align-items:center}
