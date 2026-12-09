@@ -2,287 +2,331 @@
  "hero-back-lehenga": {
   "dir": "hero",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1429
+  "ar": 1.1429,
+  "avif": true
  },
  "lehenga-hanging": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.6667
+  "ar": 0.6667,
+  "avif": true
  },
  "lehenga-back-view": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1429
+  "ar": 1.1429,
+  "avif": true
  },
  "lehenga-skirt-champagne": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.9524
+  "ar": 0.9524,
+  "avif": true
  },
  "saree-pink-drape": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.2121
- },
- "veil-red-hand": {
-  "dir": "products",
-  "ws": [
-   480,
-   900
-  ],
-  "ar": 0.4667
+  "ar": 1.2121,
+  "avif": true
  },
  "cream-back-zardozi": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.6944
+  "ar": 0.6944,
+  "avif": true
  },
  "detail-tassels": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.6667
+  "ar": 0.6667,
+  "avif": true
  },
  "detail-hem-orange": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.5005
+  "ar": 1.5005,
+  "avif": true
  },
  "detail-red-border": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.7499
+  "ar": 0.7499,
+  "avif": true
  },
  "detail-elephant": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.7499
+  "ar": 0.7499,
+  "avif": true
  },
  "detail-pearls-black": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.3333
+  "ar": 1.3333,
+  "avif": true
  },
  "detail-swirl-cream": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.5005
+  "ar": 1.5005,
+  "avif": true
  },
  "saree-red-back": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1111
+  "ar": 1.1111,
+  "avif": true
  },
  "saree-green-back": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.3889
+  "ar": 1.3889,
+  "avif": true
  },
  "blouse-lace-green": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.3333
+  "ar": 1.3333,
+  "avif": true
  },
  "saree-black-back": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1111
+  "ar": 1.1111,
+  "avif": true
  },
  "saree-kerala-gold": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1494
+  "ar": 1.1494,
+  "avif": true
  },
  "lehenga-red-walk": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.9804
- },
- "lehenga-arch-back": {
-  "dir": "products",
-  "ws": [
-   480,
-   900
-  ],
-  "ar": 1.037
+  "ar": 0.9804,
+  "avif": true
  },
  "lehenga-ivory-back": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.9259
+  "ar": 0.9259,
+  "avif": true
  },
  "lehenga-white-twirl": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.9524
+  "ar": 0.9524,
+  "avif": true
  },
  "lehenga-ivory-balcony": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.0753
+  "ar": 1.0753,
+  "avif": true
  },
  "suit-pistachio": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.1494
+  "ar": 1.1494,
+  "avif": true
  },
  "suit-lilac-back": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.0753
+  "ar": 1.0753,
+  "avif": true
  },
  "suit-pink-chikankari": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.2121
+  "ar": 1.2121,
+  "avif": true
  },
  "suit-cream-embroidered": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.8333
+  "ar": 0.8333,
+  "avif": true
  },
  "lehenga-green-birds": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.3346
+  "ar": 1.3346,
+  "avif": true
  },
  "tulle-twirl": {
   "dir": "products",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.9524
+  "ar": 0.9524,
+  "avif": true
  },
  "detail-bangles-arm": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.6667
+  "ar": 0.6667,
+  "avif": true
  },
  "detail-bangles-marigold": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 1.5005
+  "ar": 1.5005,
+  "avif": true
  },
  "detail-feet-ivory": {
   "dir": "details",
   "ws": [
+   360,
    480,
    900,
    1400
   ],
-  "ar": 0.6667
+  "ar": 0.6667,
+  "avif": true
  }
 }

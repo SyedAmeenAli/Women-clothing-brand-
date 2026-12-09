@@ -46,3 +46,7 @@ Announcement bar, sticky header, hover/focus/click mega menu, mobile drawer, her
 
 Fixes made from the first run: preloaded the hero image, deferred the hero video until after `load`, added `robots.txt`, fixed heading order, link/label text, and low-contrast taupe text.
 Known remaining: one heading-order warning on the collection page (mobile); mobile LCP above the 2.5 s "good" line on `/` and the PDP (local simulated throttling, large hero image — consider AVIF and a smaller mobile hero). Scores are from one local run each and vary run to run.
+
+### Image formats (added after Lighthouse)
+Every photo ships as AVIF + WebP at 360/480/900/1400 px (`scripts/make-avif.py`; AVIF is generated from the 1400 px WebP crop, q52). `<Photo>` renders `<picture>` with an AVIF source and WebP fallback; the hero preload targets AVIF.
+Mobile re-run: `/` perf 98 (LCP 2.4 s, TBT 40 ms), `/collections/lehengas` perf 98 (LCP 2.2 s). AVIF total on disk ≈ 5.6 MB vs 9.3 MB WebP. Two registry photos (`veil-red-hand`, `lehenga-arch-back`) were never exported and were removed from the photo registry.

@@ -3,12 +3,12 @@ import M from '../data/photos.json'
 // Licensed photography (see public/assets/image-credits.md). All crops exclude faces.
 // Photo selection is palette-aware so the colour shown matches the sample colourway where a matching photo exists.
 const F = { // front/back candidates per motif+palette (natural colours, no grading)
-  lehenga: { wine: ['lehenga-hanging', 'lehenga-red-walk', 'lehenga-back-view'], emerald: ['lehenga-green-birds', 'lehenga-arch-back'], champagne: ['lehenga-ivory-back', 'lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-skirt-champagne'], ivory: ['lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-ivory-back'], blush: ['lehenga-ivory-balcony', 'lehenga-white-twirl'] },
-  saree: { wine: ['saree-red-back', 'veil-red-hand'], emerald: ['saree-green-back', 'blouse-lace-green'], olive: ['saree-green-back', 'blouse-lace-green'], champagne: ['tulle-twirl', 'saree-kerala-gold'], ivory: ['saree-kerala-gold', 'tulle-twirl'], blush: ['saree-pink-drape', 'tulle-twirl'] },
+  lehenga: { wine: ['lehenga-hanging', 'lehenga-red-walk', 'lehenga-back-view'], emerald: ['lehenga-green-birds'], champagne: ['lehenga-ivory-back', 'lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-skirt-champagne'], ivory: ['lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-ivory-back'], blush: ['lehenga-ivory-balcony', 'lehenga-white-twirl'] },
+  saree: { wine: ['saree-red-back'], emerald: ['saree-green-back', 'blouse-lace-green'], olive: ['saree-green-back', 'blouse-lace-green'], champagne: ['tulle-twirl', 'saree-kerala-gold'], ivory: ['saree-kerala-gold', 'tulle-twirl'], blush: ['saree-pink-drape', 'tulle-twirl'] },
   suit: { olive: ['suit-pistachio'], lilac: ['suit-lilac-back'], blush: ['suit-pink-chikankari'], ivory: ['suit-cream-embroidered'], champagne: ['suit-cream-embroidered'] },
   coord: { ivory: ['lehenga-white-twirl', 'suit-cream-embroidered'], champagne: ['lehenga-white-twirl', 'lehenga-ivory-balcony'], blush: ['suit-pink-chikankari', 'lehenga-ivory-balcony'] },
 }
-const FALLBACK = { lehenga: ['lehenga-hanging', 'lehenga-back-view'], saree: ['saree-pink-drape', 'veil-red-hand'], suit: ['suit-pink-chikankari', 'suit-cream-embroidered'], coord: ['lehenga-white-twirl', 'suit-cream-embroidered'] }
+const FALLBACK = { lehenga: ['lehenga-hanging', 'lehenga-back-view'], saree: ['saree-pink-drape'], suit: ['suit-pink-chikankari', 'suit-cream-embroidered'], coord: ['lehenga-white-twirl', 'suit-cream-embroidered'] }
 const MACRO = { wine: ['detail-tassels', 'detail-red-border', 'detail-elephant'], emerald: ['detail-bangles-arm', 'detail-pearls-black'], olive: ['detail-bangles-arm', 'detail-swirl-cream'], champagne: ['detail-swirl-cream', 'detail-feet-ivory', 'detail-pearls-black'], ivory: ['detail-swirl-cream', 'detail-feet-ivory'], blush: ['detail-bangles-marigold', 'detail-hem-orange', 'detail-feet-ivory'], lilac: ['detail-feet-ivory', 'detail-swirl-cream'] }
 // Fallback colour grading when no photo matches the colourway (SAMPLE content).
 const GRADE = {
@@ -25,9 +25,11 @@ export const pickPhoto = (motif, view, variant = 0, palette = 'none') => {
 }
 export default function Photo({ name, graded = false, palette = 'none', className = '', label = '', eager = false, sizes = '(max-width:820px) 50vw, 33vw', pos = 'center' }) {
   const m = M[name]; if (!m) return null
-  const src = w => `/assets/images/${m.dir}/${name}-${w}.webp`
+  const src = (w, e = 'webp') => `/assets/images/${m.dir}/${name}-${w}.${e}`
+  const set = e => m.ws.map(w => `${src(w, e)} ${w}w`).join(', ')
   const maxW = m.ws[m.ws.length - 1]
-  return <img className={`art ph ${className}`} src={src(m.ws[Math.min(1, m.ws.length - 1)])} srcSet={m.ws.map(w => `${src(w)} ${w}w`).join(', ')} sizes={sizes}
+  return <picture>{m.avif && <source type="image/avif" srcSet={set('avif')} sizes={sizes} />}
+    <img className={`art ph ${className}`} src={src(m.ws[Math.min(2, m.ws.length - 1)])} srcSet={set('webp')} sizes={sizes}
     width={maxW} height={Math.round(maxW / m.ar)} alt={label} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async"
-    style={{ objectFit: 'cover', objectPosition: pos, filter: graded ? (GRADE[palette] || 'none') : 'none' }} />
+    style={{ objectFit: 'cover', objectPosition: pos, filter: graded ? (GRADE[palette] || 'none') : 'none' }} /></picture>
 }
