@@ -1,0 +1,118 @@
+{
+ "hero-back-lehenga": {
+  "dir": "hero",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.1429
+ },
+ "lehenga-hanging": {
+  "dir": "products",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.6667
+ },
+ "lehenga-back-view": {
+  "dir": "products",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.1429
+ },
+ "lehenga-skirt-champagne": {
+  "dir": "products",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.9524
+ },
+ "saree-pink-drape": {
+  "dir": "products",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.2121
+ },
+ "veil-red-hand": {
+  "dir": "products",
+  "ws": [
+   480,
+   900
+  ],
+  "ar": 0.4667
+ },
+ "cream-back-zardozi": {
+  "dir": "products",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.6944
+ },
+ "detail-tassels": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.6667
+ },
+ "detail-hem-orange": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.5005
+ },
+ "detail-red-border": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.7499
+ },
+ "detail-elephant": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 0.7499
+ },
+ "detail-pearls-black": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.3333
+ },
+ "detail-swirl-cream": {
+  "dir": "details",
+  "ws": [
+   480,
+   900,
+   1400
+  ],
+  "ar": 1.5005
+ }
+}

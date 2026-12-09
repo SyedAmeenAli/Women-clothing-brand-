@@ -14,7 +14,7 @@ function HeroMedia() {
     fetch('/videos/bouquet-campaign.mp4', { method: 'HEAD' }).then(r => { if (r.ok && (r.headers.get('content-type') || '').includes('video')) setSrc(small ? '/videos/bouquet-campaign-mobile.mp4' : '/videos/bouquet-campaign.mp4') }).catch(() => {})
   }, [])
   useEffect(() => { const el = v.current; if (!el) return; const io = new IntersectionObserver(([e]) => e.isIntersecting ? el.play().catch(() => {}) : el.pause()); io.observe(el); return () => io.disconnect() }, [src])
-  return <div className="hero-media"><Art palette="wine" motif="lehenga" variant={0} label="Burgundy embroidered lehenga with sheer dupatta, cropped below the shoulders" />
+  return <div className="hero-media"><Art photo="hero-back-lehenga" palette="none" eager sizes="(max-width:820px) 100vw, 66vw" pos="50% 40%" label="Embroidered lehenga with sheer dupatta, photographed from behind and cropped below the neck" />
     {src && <video ref={v} src={src} muted loop playsInline preload="metadata" aria-hidden="true" />}</div>
 }
 
@@ -35,7 +35,7 @@ export default function Home() {
         <div className="hero-cta"><Btn to="/collections/festive" kind="light">Discover the collection</Btn><TLink to="/collections/new-in"><span style={{ color: 'var(--ivory)' }}>Explore the edit</span></TLink></div>
       </div>
       <div className="hero-idx"><span>01</span><i /><span>03</span></div>
-      <span className="hero-note">Original illustrated artwork · replace with licensed photography</span>
+      <span className="hero-note">Photo: Imad Clicks / Pexels</span>
     </section>
 
     <section className="sec wrap">

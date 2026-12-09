@@ -1,4 +1,5 @@
 import React, { useId } from 'react'
+import Photo, { pickPhoto } from './Photo.jsx'
 // Original, procedurally generated editorial artwork (no faces, no third-party imagery).
 const PAL = {
   wine: { base: '#43171D', mid: '#6A2230', hi: '#9A4655', bg1: '#2A1512', bg2: '#8B5A3E', thread: '#E0BB82' },
@@ -15,7 +16,8 @@ export const palFor = (name, colour) => {
 }
 const SKIN = ['#C28E6A', '#A97550']
 
-export default function Art({ palette = 'wine', motif = 'lehenga', view = 'front', variant = 0, label, className = '', rot }) {
+export default function Art({ palette = 'wine', motif = 'lehenga', view = 'front', variant = 0, label, className = '', rot, photo, eager, sizes, pos, svg }) {
+  if (!svg) return <Photo name={photo || pickPhoto(motif, view, variant)} palette={palette} className={className} label={label || ''} eager={eager} sizes={sizes} pos={pos} />
   const id = useId().replace(/:/g, '')
   const c = PAL[palette] || PAL.wine
   const sh = (variant % 3) * 14 - 14
