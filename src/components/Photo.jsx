@@ -5,14 +5,14 @@ import M from '../data/photos.json'
 const F = { // front/back candidates per motif+palette (natural colours, no grading)
   lehenga: { wine: ['lehenga-hanging', 'lehenga-red-walk', 'lehenga-back-view'], emerald: ['lehenga-green-birds', 'lehenga-arch-back'], champagne: ['lehenga-ivory-back', 'lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-skirt-champagne'], ivory: ['lehenga-white-twirl', 'lehenga-ivory-balcony', 'lehenga-ivory-back'], blush: ['lehenga-ivory-balcony', 'lehenga-white-twirl'] },
   saree: { wine: ['saree-red-back', 'veil-red-hand'], emerald: ['saree-green-back', 'blouse-lace-green'], olive: ['saree-green-back', 'blouse-lace-green'], champagne: ['tulle-twirl', 'saree-kerala-gold'], ivory: ['saree-kerala-gold', 'tulle-twirl'], blush: ['saree-pink-drape', 'tulle-twirl'] },
-  suit: { olive: ['suit-pistachio'], lilac: ['suit-lilac-back'], blush: ['suit-pink-chikankari'], ivory: ['suit-cream-embroidered'], champagne: ['suit-cream-embroidered'], wine: ['suit-pink-chikankari', 'saree-red-back'] },
+  suit: { olive: ['suit-pistachio'], lilac: ['suit-lilac-back'], blush: ['suit-pink-chikankari'], ivory: ['suit-cream-embroidered'], champagne: ['suit-cream-embroidered'] },
   coord: { ivory: ['lehenga-white-twirl', 'suit-cream-embroidered'], champagne: ['lehenga-white-twirl', 'lehenga-ivory-balcony'], blush: ['suit-pink-chikankari', 'lehenga-ivory-balcony'] },
 }
-const FALLBACK = { lehenga: ['lehenga-hanging', 'lehenga-back-view'], saree: ['saree-pink-drape', 'veil-red-hand'], suit: ['suit-cream-embroidered', 'suit-pink-chikankari'], coord: ['lehenga-white-twirl', 'suit-cream-embroidered'] }
+const FALLBACK = { lehenga: ['lehenga-hanging', 'lehenga-back-view'], saree: ['saree-pink-drape', 'veil-red-hand'], suit: ['suit-pink-chikankari', 'suit-cream-embroidered'], coord: ['lehenga-white-twirl', 'suit-cream-embroidered'] }
 const MACRO = { wine: ['detail-tassels', 'detail-red-border', 'detail-elephant'], emerald: ['detail-bangles-arm', 'detail-pearls-black'], olive: ['detail-bangles-arm', 'detail-swirl-cream'], champagne: ['detail-swirl-cream', 'detail-feet-ivory', 'detail-pearls-black'], ivory: ['detail-swirl-cream', 'detail-feet-ivory'], blush: ['detail-bangles-marigold', 'detail-hem-orange', 'detail-feet-ivory'], lilac: ['detail-feet-ivory', 'detail-swirl-cream'] }
 // Fallback colour grading when no photo matches the colourway (SAMPLE content).
 const GRADE = {
-  wine: 'hue-rotate(-14deg) saturate(.8) brightness(.8) contrast(1.05)', emerald: 'hue-rotate(125deg) saturate(.75) brightness(.78)',
+  wine: 'hue-rotate(-18deg) saturate(1.5) brightness(.62) contrast(1.1)', emerald: 'hue-rotate(125deg) saturate(.75) brightness(.78)',
   champagne: 'saturate(.45) sepia(.35) brightness(1.08)', blush: 'saturate(.55) sepia(.2) brightness(1.1) hue-rotate(-8deg)',
   ivory: 'saturate(.35) sepia(.3) brightness(1.1)', olive: 'hue-rotate(75deg) saturate(.45) brightness(.9)', lilac: 'hue-rotate(-75deg) saturate(.55) brightness(1.05)',
 }
