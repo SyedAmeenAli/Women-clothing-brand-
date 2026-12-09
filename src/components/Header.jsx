@@ -14,7 +14,7 @@ export const NAV = [
   { name: 'Festive', to: '/collections/festive', cols: [['Shop the edit', ['The Festive Collection', 'Evening Silhouettes', 'Zardozi Revival']], ['Featured', ['New Arrivals', 'Best Sellers']]], cap: 'LIGHT, CAUGHT.', palette: 'emerald', motif: 'lehenga' },
   { name: 'Bridal', to: '/collections/bridal', cols: [['Shop the edit', ['The Bridal Edit', 'Bridal Lehengas', 'Bridal Sarees']], ['Featured', ['New Arrivals', 'Book a consultation']]], cap: 'THE BRIDAL EDIT.', palette: 'wine', motif: 'lehenga' },
 ]
-export const Logo = () => <Link to="/" className="logo" aria-label="Bouquet — The Ethnic Edit, home"><b>Bouquet</b><small>The Ethnic Edit</small></Link>
+export const Logo = () => <Link to="/" className="logo"><b>Bouquet</b>{' '}<small>The Ethnic Edit</small></Link>
 
 export default function Header() {
   const s = useStore(); const loc = useLocation()
@@ -50,7 +50,7 @@ export default function Header() {
       </div>
       <div className={`mega ${cur ? 'open' : ''}`} onMouseEnter={() => clearTimeout(t.current)} onMouseLeave={leave} aria-hidden={!cur}>
         {cur && <div className="mega-in" key={cur.name}>
-          {cur.cols.map(([h, items]) => <div key={h}><h4>{h}</h4><ul>{items.map(i => <li key={i}><Link to={cur.to}>{i}</Link></li>)}</ul></div>)}
+          {cur.cols.map(([h, items]) => <div key={h}><h3>{h}</h3><ul>{items.map(i => <li key={i}><Link to={cur.to}>{i}</Link></li>)}</ul></div>)}
           {cur.cols.length < 2 && <div />}
           <div><Link to={cur.to} className="mega-img"><Art palette={cur.palette} motif={cur.motif} variant={1} view="front" label="" /></Link></div>
           <div className="mega-cap"><span className="serif">{cur.cap}</span><Link className="tlink" to={cur.to}>Explore {cur.name}<ArrowRight size={14} /></Link>

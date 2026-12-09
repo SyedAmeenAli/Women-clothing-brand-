@@ -11,7 +11,10 @@ function HeroMedia() {
   const [ok, setOk] = useState(false); const [ready, setReady] = useState(false); const [small, setSmall] = useState(false); const v = useRef()
   useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; const save = navigator.connection?.saveData
-    setSmall(innerWidth < 820); if (!reduce && !save) setOk(true)
+    setSmall(innerWidth < 820)
+    if (reduce || save) return
+    const go = () => setTimeout(() => ('requestIdleCallback' in window ? window.requestIdleCallback(() => setOk(true)) : setOk(true)), 1200) // keep the hero photo (LCP) uncontended
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true })
   }, [])
   useEffect(() => { const el = v.current; if (!el) return; const io = new IntersectionObserver(([e]) => e.isIntersecting ? el.play().catch(() => {}) : el.pause()); io.observe(el); return () => io.disconnect() }, [ok])
   return <div className="hero-media"><Art photo="hero-back-lehenga" palette="none" eager sizes="(max-width:820px) 100vw, 66vw" pos="50% 40%" label="Embroidered lehenga with sheer dupatta, photographed from behind and cropped below the neck" />
@@ -71,7 +74,7 @@ export default function Home() {
       <Mask><div className="inner" style={{ aspectRatio: '4/5' }}><Art palette="blush" motif="saree" variant={2} label="Draped saree in blush tulle" /></div></Mask>
       <Rv><span className="label">Our story</span><h2 className="h-l" style={{ marginTop: 18 }}>Dressed for the <em>occasion</em></h2>
         <p>Bouquet is an ethnic-wear label for festive evenings, weddings and the days in between. Garments are designed to be admired up close, from the shoulder line to the last stitch of the border.</p>
-        <span className="sample">Sample brand story — pending owner approval. No manufacturing or sourcing claims are made.</span><div style={{ marginTop: 28 }}><TLink to="/page/about">Read more</TLink></div></Rv>
+        <span className="sample">Sample brand story — pending owner approval. No manufacturing or sourcing claims are made.</span><div style={{ marginTop: 28 }}><TLink to="/page/about">Read our story</TLink></div></Rv>
     </section>
 
     <section className="sec wrap" style={{ paddingTop: 0 }}>

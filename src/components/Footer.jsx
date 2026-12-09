@@ -13,7 +13,7 @@ export function Newsletter() {
   </div></section>)
 }
 export default function Footer() {
-  const L = (t, items) => <div><h4>{t}</h4><ul>{items.map(([a, b]) => <li key={a}><Link to={b}>{a}</Link></li>)}</ul></div>
+  const L = (t, items) => <div><h3>{t}</h3><ul>{items.map(([a, b]) => <li key={a}><Link to={b}>{a}</Link></li>)}</ul></div>
   return (<footer className="ftr">
     <div className="ftr-g">
       <div><div style={{ filter: 'invert(1)' }}><Logo /></div><p style={{ marginTop: 20, maxWidth: 34, opacity: .7, fontSize: 14, width: 280 }}>Contemporary silhouettes. Timeless Indian craftsmanship.</p><p style={{ marginTop: 12, opacity: .5, fontSize: 12 }}>Sample copy — pending owner approval.</p></div>

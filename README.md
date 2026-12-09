@@ -35,3 +35,14 @@ Announcement bar, sticky header, hover/focus/click mega menu, mobile drawer, her
 - Hero video falls back to the photo on error; skipped for `prefers-reduced-motion` and Save-Data (code-reviewed, not toggled in a browser).
 - Home page: CLS 0, LCP ~0.5 s on localhost (dev build, warm cache) — **not a Lighthouse run**; run Lighthouse on a production build/host before launch.
 - Not tested: Safari/iOS, real devices, screen readers, throttled networks.
+
+## Lighthouse (production build via `vite preview`, headless Chrome, simulated throttling, 2026-12-09)
+| Page | Preset | Perf | A11y | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | mobile | 90 | 100 | 100 | 100 | 3.0 s | 0 | 230 ms |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 | – |
+| `/collections/lehengas` | mobile | 98 | 98 | – | – | ~2.6 s | 0 | 20 ms |
+| `/products/zardozi-velvet-lehenga` | mobile | 95 | 100 | 100 | 100 | 2.9 s | 0 | 20 ms |
+
+Fixes made from the first run: preloaded the hero image, deferred the hero video until after `load`, added `robots.txt`, fixed heading order, link/label text, and low-contrast taupe text.
+Known remaining: one heading-order warning on the collection page (mobile); mobile LCP above the 2.5 s "good" line on `/` and the PDP (local simulated throttling, large hero image — consider AVIF and a smaller mobile hero). Scores are from one local run each and vary run to run.

@@ -32,7 +32,7 @@ export function ProductCard({ p, i = 0 }) {
   const pal = palFor(p.palette, p.variants[0].colour)
   return (
     <Rv className="card" delay={(i % 4) * 60}>
-      <Link to={`/products/${p.slug}`} className="card-img" aria-label={p.title}>
+      <Link to={`/products/${p.slug}`} className="card-img" aria-label={`${out ? 'Sold out' : p.isNew ? 'New' : ''} ${p.title}`.trim()}>
         <Art palette={pal} motif={p.motif} variant={i} label="" />
         <Art palette={pal} motif={p.motif} view="back" variant={i + 1} label="" />
         {out ? <span className="tag">Sold out</span> : p.isNew && <span className="tag">New</span>}
