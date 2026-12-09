@@ -19,12 +19,12 @@ Announcement bar, sticky header, hover/focus/click mega menu, mobile drawer, her
 
 ## Media
 - Photography: 31 Pexels photos (Pexels License), cropped face-free and served as responsive WebP (`src/components/Photo.jsx`, `src/data/photos.json`). Credits: `public/assets/image-credits.md`. Original SVG artwork remains as a fallback (`<Art svg />`) and for 360° sample frames.
-- Hero video hook: see `public/videos/README.md` (no video rendered yet).
+- Hero video: stills-based Ken Burns film rendered by `scripts/make-video.py`; see `public/videos/README.md`.
 - **360° viewer** (`Viewer360`): reads `public/assets/products/<slug>/360/manifest.json` (`frames`, `pattern` with `{colour}` and `{n}`). Only products with `has360: true` and a manifest show the control. The shipped frames are SAMPLE illustrations; use real multi-angle photography (36–72 frames, head cropped) in production. Never build a 360 from a single photo.
 
 ## Known demo limitations
 - Catalogue, cart, wishlist, orders and coupons live in browser `localStorage` — there is **no backend, database or payment gateway**. The admin at `/admin` edits that local data only (no image/video upload, no CMS).
 - Checkout records a clearly labelled **test order**; no payment is taken.
 - Products, prices, stock, "bestseller" labels, policies and brand story are sample content pending owner approval.
-- Photos are stock stand-ins (not Bouquet garments); product colourways are CSS-graded samples. Hero video, Instagram feed and framework-level code-splitting/AVIF pipeline are not done yet.
+- Photos are stock stand-ins (not Bouquet garments); product colourways are CSS-graded samples. Instagram feed and framework-level code-splitting/AVIF pipeline are not done yet.
 - Not yet verified: Lighthouse/Core Web Vitals, 320–1920px full sweep, Safari/iOS.

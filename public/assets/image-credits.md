@@ -41,3 +41,5 @@ Each photo was cropped and re-encoded to WebP (480/900/1400 px). Every crop was 
 | details/detail-feet-ivory | https://www.pexels.com/photo/elegant-traditional-attire-with-barefoot-detail-38712979/ | Uday Ahir | Pexels License | 2026-12-09 |
 
 Other: generated SVG artwork (`Art.jsx`, `svg` prop) and sample 360° frames are original to this project. Fonts: Bodoni Moda and DM Sans (SIL OFL 1.1).
+
+**Videos** (`public/videos/`) are derived works made only from the Pexels photos listed above (see `public/videos/README.md`); the end card text is original.

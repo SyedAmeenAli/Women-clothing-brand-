@@ -6,16 +6,19 @@ import { Newsletter } from '../components/Footer.jsx'
 import { useStore } from '../store.jsx'
 
 function HeroMedia() {
-  // Uses a real campaign film only if one has been placed in /public/videos. Falls back to original artwork.
-  const [src, setSrc] = useState(null); const v = useRef()
+  // Muted looping campaign film over the hero photo (which stays as the poster/fallback).
+  // Skipped for reduced-motion, data-saver and failed loads; paused when off-screen; mobile gets a smaller portrait cut.
+  const [ok, setOk] = useState(false); const [ready, setReady] = useState(false); const [small, setSmall] = useState(false); const v = useRef()
   useEffect(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; const small = innerWidth < 700
-    if (reduce) return
-    fetch('/videos/bouquet-campaign.mp4', { method: 'HEAD' }).then(r => { if (r.ok && (r.headers.get('content-type') || '').includes('video')) setSrc(small ? '/videos/bouquet-campaign-mobile.mp4' : '/videos/bouquet-campaign.mp4') }).catch(() => {})
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; const save = navigator.connection?.saveData
+    setSmall(innerWidth < 820); if (!reduce && !save) setOk(true)
   }, [])
-  useEffect(() => { const el = v.current; if (!el) return; const io = new IntersectionObserver(([e]) => e.isIntersecting ? el.play().catch(() => {}) : el.pause()); io.observe(el); return () => io.disconnect() }, [src])
+  useEffect(() => { const el = v.current; if (!el) return; const io = new IntersectionObserver(([e]) => e.isIntersecting ? el.play().catch(() => {}) : el.pause()); io.observe(el); return () => io.disconnect() }, [ok])
   return <div className="hero-media"><Art photo="hero-back-lehenga" palette="none" eager sizes="(max-width:820px) 100vw, 66vw" pos="50% 40%" label="Embroidered lehenga with sheer dupatta, photographed from behind and cropped below the neck" />
-    {src && <video ref={v} src={src} muted loop playsInline preload="metadata" aria-hidden="true" />}</div>
+    {ok && <video ref={v} className={`hero-vid ${ready ? 'on' : ''} ${small ? 'portrait' : ''}`} key={small ? 'm' : 'd'} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" tabIndex={-1}
+      poster={small ? '/videos/bouquet-campaign-poster-mobile.webp' : '/videos/bouquet-campaign-poster.webp'} onCanPlay={() => setReady(true)} onError={() => setOk(false)}>
+      {small ? <source src="/videos/bouquet-hero-loop-mobile.mp4" type="video/mp4" /> : <><source src="/videos/bouquet-hero-loop.webm" type="video/webm" /><source src="/videos/bouquet-hero-loop.mp4" type="video/mp4" /></>}
+    </video>}</div>
 }
 
 const CAT = [['lehengas', 'Lehengas', 'wine', 'lehenga', 'c1'], ['sarees', 'Sarees', 'champagne', 'saree', 'c2'], ['suit-sets', 'Suit Sets', 'olive', 'suit', 'c3'], ['kurtas', 'Kurtas', 'blush', 'suit', 'c4'], ['co-ord-sets', 'Co-ord Sets', 'ivory', 'coord', 'c5'], ['bridal', 'Bridal', 'emerald', 'lehenga', 'c6']]
@@ -35,7 +38,7 @@ export default function Home() {
         <div className="hero-cta"><Btn to="/collections/festive" kind="light">Discover the collection</Btn><TLink to="/collections/new-in"><span style={{ color: 'var(--ivory)' }}>Explore the edit</span></TLink></div>
       </div>
       <div className="hero-idx"><span>01</span><i /><span>03</span></div>
-      <span className="hero-note">Photo: Imad Clicks / Pexels</span>
+      <span className="hero-note">Sample film from licensed Pexels stills</span>
     </section>
 
     <section className="sec wrap">
