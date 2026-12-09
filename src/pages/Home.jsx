@@ -32,7 +32,7 @@ export default function Home() {
         <span className="label">The Festive Edit — Sample campaign</span>
         <h1 className="h-xl"><span><i>THE ART OF</i></span><span><i>BEING ADORNED.</i></span></h1>
         <p>Contemporary silhouettes. Timeless Indian craftsmanship.</p>
-        <div className="hero-cta"><Btn to="/collections/festive">Discover the collection</Btn><TLink to="/collections/new-in"><span style={{ color: 'var(--ivory)' }}>Explore the edit</span></TLink></div>
+        <div className="hero-cta"><Btn to="/collections/festive" kind="light">Discover the collection</Btn><TLink to="/collections/new-in"><span style={{ color: 'var(--ivory)' }}>Explore the edit</span></TLink></div>
       </div>
       <div className="hero-idx"><span>01</span><i /><span>03</span></div>
       <span className="hero-note">Original illustrated artwork · replace with licensed photography</span>

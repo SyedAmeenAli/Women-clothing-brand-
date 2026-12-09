@@ -48,7 +48,7 @@ export default function Header() {
           <button className="ib" aria-label={`Bag, ${s.count} items`} onClick={() => s.setBagOpen(true)}><ShoppingBag size={20} /><span key={s.bump} className={`n ${s.bump ? 'bump' : ''}`}>{s.count}</span></button>
         </div>
       </div>
-      <div className={`mega ${cur ? 'open' : ''}`} style={{ top: 'var(--hdr)' }} onMouseEnter={() => clearTimeout(t.current)} onMouseLeave={leave} aria-hidden={!cur}>
+      <div className={`mega ${cur ? 'open' : ''}`} onMouseEnter={() => clearTimeout(t.current)} onMouseLeave={leave} aria-hidden={!cur}>
         {cur && <div className="mega-in" key={cur.name}>
           {cur.cols.map(([h, items]) => <div key={h}><h4>{h}</h4><ul>{items.map(i => <li key={i}><Link to={cur.to}>{i}</Link></li>)}</ul></div>)}
           {cur.cols.length < 2 && <div />}

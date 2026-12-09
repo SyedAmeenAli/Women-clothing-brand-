@@ -18,8 +18,8 @@ export function useReveal() {
 export const Rv = ({ as: T = 'div', className = '', delay = 0, children, ...p }) => { const r = useReveal(); return <T ref={r} className={`rv ${className}`} style={{ transitionDelay: delay + 'ms' }} {...p}>{children}</T> }
 export const Mask = ({ className = '', children }) => { const r = useReveal(); return <div ref={r} className={`mask ${className}`}>{children}</div> }
 export const TLink = ({ to, children }) => <Link className="tlink" to={to}>{children}<ArrowRight size={14} /></Link>
-export const Btn = ({ to, kind = 'primary', children, arrow = true, ...p }) => {
-  const cls = `btn btn-${kind}`
+export const Btn = ({ to, kind = 'primary', children, arrow = true, className = '', ...p }) => {
+  const cls = `btn btn-${kind} ${className}`
   const inner = <>{children}{arrow && <ArrowRight size={15} />}</>
   return to ? <Link to={to} className={cls} {...p}>{inner}</Link> : <button className={cls} {...p}>{inner}</button>
 }

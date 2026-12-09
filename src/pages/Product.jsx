@@ -11,11 +11,12 @@ const VIEWS = [['front', 0, 'Front'], ['back', 1, 'Back'], ['front', 2, 'Side'],
 export default function Product() {
   const { slug } = useParams(); const s = useStore()
   const p = s.products.find(x => x.slug === slug && !x.hidden)
-  const [colour, setColour] = useState(null); const [size, setSize] = useState(null); const [qty, setQty] = useState(1)
+  const [colourSel, setColour] = useState(null); const [size, setSize] = useState(null); const [qty, setQty] = useState(1)
   const [view, setView] = useState(0); const [v360, setV360] = useState(false); const [pin, setPin] = useState(''); const [pinMsg, setPinMsg] = useState(''); const [man, setMan] = useState(null)
-  useEffect(() => { if (p) { setColour(p.variants.find(v => Object.values(v.sizes).some(n => n > 0))?.colour || p.variants[0].colour); setSize(null); setQty(1); setView(0); setV360(false); window.scrollTo(0, 0) } }, [slug])
+  useEffect(() => { if (p) { setColour(null); setSize(null); setQty(1); setView(0); setV360(false); window.scrollTo(0, 0) } }, [slug])
   useEffect(() => { setMan(null); if (p?.has360) fetch(`/assets/products/${p.slug}/360/manifest.json`).then(r => r.ok ? r.json() : null).then(setMan).catch(() => {}) }, [slug])
   const related = useMemo(() => s.visible.filter(x => p && x.id !== p.id && x.category === p.category).concat(s.visible.filter(x => p && x.id !== p.id && x.category !== p.category)).slice(0, 4), [s.visible, p])
+  const colour = p ? (colourSel && p.variants.some(v => v.colour === colourSel) ? colourSel : (p.variants.find(v => Object.values(v.sizes).some(n => n > 0))?.colour || p.variants[0].colour)) : null
   if (!p) return <div className="wrap empty" style={{ paddingBlock: 120 }}><span className="serif">This piece isn't available</span><Btn to="/collections/new-in">Shop New In</Btn></div>
   const pal = palFor(p.palette, colour); const st = size ? stockOf(p, colour, size) : null
   const vr = p.variants.find(v => v.colour === colour); const wished = s.wishlist.includes(p.id)
