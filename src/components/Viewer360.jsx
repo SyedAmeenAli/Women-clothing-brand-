@@ -19,7 +19,7 @@ export default function Viewer360({ manifest, colourKey, onExit }) {
   const down = e => { setAuto(false); setHint(false); drag.current = { x: e.clientX, f }; e.currentTarget.setPointerCapture(e.pointerId) }
   const move = e => { if (!drag.current) return; const w = root.current.clientWidth; set(drag.current.f - ((e.clientX - drag.current.x) / w) * N * 1.2) }
   const up = () => { drag.current = null }
-  const step = d => { setAuto(false); setHint(false); set(f + d) }
+  const step = d => { setAuto(false); setHint(false); const v = (((f + d) % N) + N) % N; target.current = v; setF(v); preload(v) }
   useEffect(() => { document.body.classList.toggle('lock', full); return () => document.body.classList.remove('lock') }, [full])
   return (
     <div ref={root} className={`v360 ${full ? 'full' : ''}`} role="group" aria-label="360 degree garment viewer" tabIndex={0}

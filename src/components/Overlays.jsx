@@ -48,7 +48,7 @@ export function SearchOverlay() {
   const s = useStore(); const [q, setQ] = useState(''); const ref = useRef()
   useEffect(() => { if (s.searchOpen) setTimeout(() => ref.current?.focus(), 80) }, [s.searchOpen])
   const t = q.trim().toLowerCase()
-  const res = t ? s.visible.filter(p => (p.title + ' ' + p.category + ' ' + p.variants.map(v => v.colour).join(' ')).toLowerCase().includes(t)) : s.visible.filter(p => p.bestseller).slice(0, 4)
+  const res = !s.searchOpen ? [] : t ? s.visible.filter(p => (p.title + ' ' + p.category + ' ' + p.variants.map(v => v.colour).join(' ')).toLowerCase().includes(t)) : s.visible.filter(p => p.bestseller).slice(0, 4)
   return (
     <div className={`search ${s.searchOpen ? 'on' : ''}`} role="dialog" aria-label="Search" aria-hidden={!s.searchOpen} {...(!s.searchOpen && { inert: '' })} onClick={e => { if (e.target.closest('.wrap') === null) s.setSearchOpen(false) }}>
       <div className="wrap" style={{ paddingBlock: 16 }}>

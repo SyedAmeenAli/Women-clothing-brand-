@@ -1,0 +1,30 @@
+# Bouquet — The Ethnic Edit
+
+Luxury editorial ecommerce storefront (React 18 + Vite + React Router). Fonts: **Bodoni Moda** (editorial) and **DM Sans** (functional) only.
+
+## Setup
+```
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build -> dist/
+npm run frames    # regenerate SAMPLE 360° frames
+```
+No environment variables are required. Do not commit `.env*` files.
+
+## Routes
+`/` · `/collections/:slug` (lehengas, sarees, suit-sets, kurtas, co-ord-sets, festive, bridal, new-in) · `/products/:slug` · `/wishlist` · `/checkout` · `/account` · `/page/:slug` · `/admin`
+
+## Features
+Announcement bar, sticky header, hover/focus/click mega menu, mobile drawer, hero, category mosaic, new arrivals, editorial sections, working search, wishlist, bag drawer with coupons (`WELCOME10`, `FESTIVE500`), working collection filters (size, colour, price, availability, sort; mobile bottom sheet), PDP with variant stock, pincode check, sticky mobile buy bar, 360° viewer, validated demo checkout, demo admin.
+
+## Media
+- All imagery is original generated SVG (`src/components/Art.jsx`) — no faces. See `public/assets/image-credits.md`.
+- Hero video hook: see `public/videos/README.md` (no video rendered yet).
+- **360° viewer** (`Viewer360`): reads `public/assets/products/<slug>/360/manifest.json` (`frames`, `pattern` with `{colour}` and `{n}`). Only products with `has360: true` and a manifest show the control. The shipped frames are SAMPLE illustrations; use real multi-angle photography (36–72 frames, head cropped) in production. Never build a 360 from a single photo.
+
+## Known demo limitations
+- Catalogue, cart, wishlist, orders and coupons live in browser `localStorage` — there is **no backend, database or payment gateway**. The admin at `/admin` edits that local data only (no image/video upload, no CMS).
+- Checkout records a clearly labelled **test order**; no payment is taken.
+- Products, prices, stock, "bestseller" labels, policies and brand story are sample content pending owner approval.
+- Hero video, licensed photography, Instagram feed and framework-level code-splitting/AVIF pipeline are not done yet.
+- Not yet verified: Lighthouse/Core Web Vitals, 320–1920px full sweep, Safari/iOS.
