@@ -17,7 +17,7 @@ export const palFor = (name, colour) => {
 const SKIN = ['#C28E6A', '#A97550']
 
 export default function Art({ palette = 'wine', motif = 'lehenga', view = 'front', variant = 0, label, className = '', rot, photo, eager, sizes, pos, svg }) {
-  if (!svg) return <Photo name={photo || pickPhoto(motif, view, variant)} palette={palette} className={className} label={label || ''} eager={eager} sizes={sizes} pos={pos} />
+  if (!svg) { const pk = photo ? { name: photo, graded: false } : pickPhoto(motif, view, variant, palette); return <Photo name={pk.name} graded={pk.graded} palette={palette} className={className} label={label || ''} eager={eager} sizes={sizes} pos={pos} /> }
   const id = useId().replace(/:/g, '')
   const c = PAL[palette] || PAL.wine
   const sh = (variant % 3) * 14 - 14

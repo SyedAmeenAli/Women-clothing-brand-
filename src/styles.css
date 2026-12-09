@@ -126,7 +126,7 @@ em{font-style:italic}
 .cat-t{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .cat-t .serif{font-size:clamp(26px,3vw,44px);line-height:1}
 .c1{grid-column:span 5;aspect-ratio:4/5}.c2{grid-column:span 4;aspect-ratio:4/5;margin-top:56px}.c3{grid-column:span 3;aspect-ratio:3/4}
-.c4{grid-column:span 3;aspect-ratio:3/4}.c5{grid-column:span 4;aspect-ratio:4/5;margin-top:-56px}.c6{grid-column:span 5;aspect-ratio:4/3;margin-top:0}
+.c4{grid-column:span 3;aspect-ratio:3/4}.c5{grid-column:span 4;aspect-ratio:4/5;margin-top:0}.c6{grid-column:span 5;aspect-ratio:4/3;margin-top:0}
 
 /* product grid + cards */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,36px) clamp(10px,1.6vw,24px)}
