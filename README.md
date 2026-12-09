@@ -28,3 +28,10 @@ Announcement bar, sticky header, hover/focus/click mega menu, mobile drawer, her
 - Products, prices, stock, "bestseller" labels, policies and brand story are sample content pending owner approval.
 - Photos are stock stand-ins (not Bouquet garments); product colourways are CSS-graded samples. Instagram feed and framework-level code-splitting/AVIF pipeline are not done yet.
 - Not yet verified: Lighthouse/Core Web Vitals, 320–1920px full sweep, Safari/iOS.
+
+## QA log (2026-12-09, dev server, Chromium)
+- No horizontal overflow at 320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920 px on `/`, two collections, two product pages, checkout, wishlist, a static page and admin.
+- Mobile menu (accordions, scroll lock, Esc), search (autofocus, results, Esc), bag (Esc) and filter sheet (scroll lock + Esc, added after testing) work at 390 px.
+- Hero video falls back to the photo on error; skipped for `prefers-reduced-motion` and Save-Data (code-reviewed, not toggled in a browser).
+- Home page: CLS 0, LCP ~0.5 s on localhost (dev build, warm cache) — **not a Lighthouse run**; run Lighthouse on a production build/host before launch.
+- Not tested: Safari/iOS, real devices, screen readers, throttled networks.

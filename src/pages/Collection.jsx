@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SlidersHorizontal, X } from 'lucide-react'
 import Art from '../components/Art.jsx'
@@ -21,6 +21,11 @@ export default function Collection({ wishlist }) {
     if (sort === 'new') l = [...l].sort((a, b) => (b.isNew - a.isNew)); return l
   }, [base, cap, avail, cols, sizes, sort])
   const allCols = [...new Set(base.flatMap(p => p.variants.map(v => v.colour)))]
+  useEffect(() => { // mobile filter sheet: lock page scroll, close on Escape
+    if (!panel) return; const k = e => e.key === 'Escape' && setPanel(false)
+    document.body.classList.add('lock'); window.addEventListener('keydown', k)
+    return () => { document.body.classList.remove('lock'); window.removeEventListener('keydown', k) }
+  }, [panel])
   const clear = () => { setSizes([]); setCols([]); setAvail(false); setMaxP(0) }
   const active = sizes.length + cols.length + (avail ? 1 : 0) + (maxP && maxP < top ? 1 : 0)
   return (<div className="pt">
