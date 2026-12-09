@@ -301,3 +301,5 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font
 @media (max-width:480px){.ann{font-size:10.5px;letter-spacing:.08em;padding:10px 8px}}
 img.art.ph{display:block;object-fit:cover;background:var(--champagne)}
 .hero-media .art.ph{object-position:50% 40%}
+.fhead{display:none;justify-content:space-between;margin-bottom:20px}
+@media (max-width:820px){.fhead{display:flex}}

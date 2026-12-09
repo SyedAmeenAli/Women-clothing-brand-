@@ -33,7 +33,7 @@ export default function Collection({ wishlist }) {
       <div className="shop">
         <div className={`scrim ${panel ? 'on' : ''}`} onClick={() => setPanel(false)} style={{ display: panel ? 'block' : undefined }} />
         <aside className={`flt ${panel ? 'on' : ''}`} aria-label="Filters">
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }} className="fbtn"><h3 style={{ fontSize: 26 }}>Filters</h3><button aria-label="Close filters" onClick={() => setPanel(false)} className="ib"><X /></button></div>
+          <div className="fhead"><h3 style={{ fontSize: 26 }}>Filters</h3><button aria-label="Close filters" onClick={() => setPanel(false)} className="ib"><X /></button></div>
           <section><h4>Size</h4><div className="chips">{SIZES.map(z => <button key={z} className={`chip ${sizes.includes(z) ? 'on' : ''}`} aria-pressed={sizes.includes(z)} onClick={() => setSizes(toggle(sizes, z))}>{z}</button>)}</div></section>
           <section><h4>Colour</h4><div className="chips">{allCols.map(c => <button key={c} title={c} aria-label={c} aria-pressed={cols.includes(c)} className={`chip dot ${cols.includes(c) ? 'on' : ''}`} onClick={() => setCols(toggle(cols, c))}><i style={{ background: COLOURS[c] }} /></button>)}</div></section>
           <section><h4>Max price: {inr(cap)}</h4><input type="range" aria-label="Maximum price" min={Math.min(...base.map(p => p.price), 0)} max={top} step={500} value={cap} onChange={e => setMaxP(+e.target.value)} style={{ width: '100%', accentColor: 'var(--oxblood)' }} /></section>
