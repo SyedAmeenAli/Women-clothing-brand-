@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "frames": 36,
+  "pattern": "assets/products/zardozi-velvet-lehenga/360/{colour}/frame-{n}.svg",
+  "colours": [
+    "wine-maroon",
+    "emerald-green",
+    "ivory-gold"
+  ]
+}
